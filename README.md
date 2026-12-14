@@ -1,24 +1,52 @@
 # MedMarket CR
 
-Marketplace de equipos médicos, insumos y alquileres. React 19 + Vite + React Router 7 + Bootstrap 5 + Firebase (Auth y Firestore).
+Marketplace de equipos médicos, insumos y alquileres.
+Stack: React 19, Vite, React Router 7, Bootstrap 5 y Firebase (Authentication y Firestore).
 
-## Puesta en marcha
-1. `npm install`
-2. Copiar `.env.example` a `.env` y pegar los datos de tu proyecto Firebase.
-3. Publicar `firestore.rules` en Firebase Console > Firestore > Reglas.
-4. `npm run dev`
+## Cómo correr el proyecto
 
-## Pruebas
-`npm run lint` y `npm test` (lógica de precios, alquiler, carrito, filtros y órdenes).
+1. Descargar el código desde **Code > Download ZIP** y descomprimirlo.
+2. Pegar el archivo `.env` en la raíz del proyecto, junto a `package.json`.
+3. Abrir la carpeta en VS Code. En la terminal ejecutar:
 
-## Primer uso (datos de ejemplo)
-1. Registrar un comprador, un distribuidor y un administrador (el admin se crea como comprador y se cambia `rol` a `administrador` en Firestore).
-2. Admin: Categorías > "Cargar categorías del prototipo"; Distribuidores > aprobar.
-3. Distribuidor: Mis productos > "Cargar productos de ejemplo del prototipo".
-4. Comprador: catálogo, favoritos, comparar, carrito, orden. Distribuidor: avanzar la orden. Comprador: calificar.
+```bash
+npm install
+npm run dev
+```
+
+4. Abrir http://localhost:5173
+
+El `.env` conecta con el proyecto de Firebase compartido (`medmarket-cr`). No se sube a GitHub.
+
+## Comandos útiles
+
+```bash
+npm run dev      # servidor de desarrollo
+npm run lint     # revisar el código
+npm test         # pruebas de la lógica
+npm run build    # compilar para producción
+```
+
+## Roles y cuentas
+
+| Rol | Qué puede hacer |
+|---|---|
+| comprador | catálogo, favoritos, comparar, carrito, órdenes, consultas, calificar |
+| distribuidor | publicar productos, atender órdenes y consultas (requiere aprobación) |
+| administrador | aprobar distribuidores, categorías, usuarios, moderar productos |
+
+- El administrador se crea registrando una cuenta de comprador y cambiando el campo `rol` a `administrador` en Firestore (colección `usuarios`).
+- Los datos son compartidos por todo el equipo. Evitar borrar usuarios o colecciones de otros.
 
 ## Estructura
-- `src/domain`: reglas puras (precios, fechas, carrito, filtros, órdenes, producto)
-- `src/services`: acceso a Firestore (incluye transacciones de órdenes)
-- `src/context`: Auth, Catálogo, Carrito, Favoritos, Comparador, Notificaciones
-- `src/features`: auth, catalog, cart, orders, consultas, notifications, distributor, admin
+
+- `src/domain`: reglas de negocio (precios, alquiler, carrito, filtros, órdenes)
+- `src/services`: acceso a Firestore, incluye las transacciones de órdenes
+- `src/context`: sesión, catálogo, carrito, favoritos, comparador, notificaciones
+- `src/features`: pantallas por módulo (auth, catálogo, carrito, órdenes, distribuidor, admin)
+- `tests`: pruebas de la lógica de negocio
+- `firestore.rules`: reglas de seguridad de Firestore
+
+## Reglas de Firestore
+
+Cambiar `firestore.rules` en el código no las aplica. Hay que pegarlas y publicarlas en Firebase Console, en Firestore, pestaña Reglas. Si alguien las modifica, avisar al equipo.
