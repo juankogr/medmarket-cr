@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { Container, Nav, Navbar, NavDropdown } from "react-bootstrap"
 import { Link, NavLink, useNavigate } from "react-router-dom"
 import { useAuth } from "../context/AuthContext"
@@ -20,6 +21,7 @@ export const AppNavbar = () => {
   const { ids } = useFavorites()
   const { noLeidas } = useNotifications()
   const navigate = useNavigate()
+  const [abierto, setAbierto] = useState(false)
 
   async function handleLogout() {
     try {
@@ -34,14 +36,14 @@ export const AppNavbar = () => {
   const nombre = profile?.nombre || user?.displayName || user?.email
 
   return (
-    <Navbar expand="xl" sticky="top" className="mm-header py-2">
+    <Navbar expand="xl" sticky="top" className="mm-header py-2" expanded={abierto} onToggle={setAbierto}>
       <Container>
-        <Navbar.Brand as={Link} to="/" className="d-flex align-items-center gap-2 fw-bold">
+        <Navbar.Brand as={Link} to="/" className="d-flex align-items-center gap-2 fw-bold" onClick={() => setAbierto(false)}>
           <span className="mm-logo"><i className="bi bi-cart3" /></span>
           <span>MedMarket CR</span>
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="main-nav" aria-label="Abrir navegación" />
-        <Navbar.Collapse id="main-nav">
+        <Navbar.Collapse id="main-nav" onClick={(e) => { if (e.target.closest("a:not(.dropdown-toggle)")) setAbierto(false) }}>
           <Nav className="me-auto">
             <Nav.Link as={NavLink} to="/" end>Inicio</Nav.Link>
             <Nav.Link as={NavLink} to="/catalogo">Catálogo</Nav.Link>

@@ -21,7 +21,7 @@ export const HomePage = () => {
 
   const destacados = [...productos]
     .sort((a, b) => (b.rating_promedio || 0) - (a.rating_promedio || 0) || (b.fecha_publicacion?.toMillis?.() ?? 0) - (a.fecha_publicacion?.toMillis?.() ?? 0))
-    .slice(0, 6)
+    .slice(0, 3)
 
   function buscar(e) {
     e.preventDefault()

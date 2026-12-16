@@ -71,6 +71,10 @@
 .mm-hero h1 { font-weight: 800; letter-spacing: -.02em; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.1; }
 .mm-search { background: #fff; border-radius: 1rem; padding: .5rem; box-shadow: 0 10px 30px rgba(21,59,87,.08); display: flex; gap: .5rem; }
 .mm-search input { border: 0; box-shadow: none !important; background: transparent; }
+@media (max-width: 575.98px) {
+  .mm-search { flex-direction: column; }
+  .mm-search input { border: 1px solid var(--mm-line); background: #fff; }
+}
 .mm-hero-img-wrap { position: relative; padding: 2.5rem; border-radius: 2rem; background: linear-gradient(135deg, #e4f3f6, #e1f1ea); }
 .mm-hero-img { width: 100%; aspect-ratio: 10 / 7; object-fit: cover; border-radius: 1.4rem; }
 .mm-float-card { position: absolute; left: 2.5rem; bottom: 2.5rem; background: #fff; border-radius: 1rem 1rem 1rem 0; padding: .8rem 1.1rem; display: flex; gap: .8rem; align-items: center; box-shadow: 0 10px 30px rgba(21,59,87,.15); }

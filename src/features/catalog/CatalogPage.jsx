@@ -1,4 +1,4 @@
-import { useMemo } from "react"
+import { useMemo, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 import { useCatalog } from "../../context/CatalogContext"
 import { FILTROS_VACIOS, ORDENES, filtrar, filtrosActivos, filtrosDesdeParams, ordenar, paginar, paramsDesdeFiltros } from "../../domain/catalog"
@@ -9,6 +9,7 @@ const PRECIOS = [["", "Cualquier precio"], ["50000", "Hasta ₡50.000"], ["20000
 
 export const CatalogPage = ({ modalidadFija = "" }) => {
   const [sp, setSp] = useSearchParams()
+  const [verFiltros, setVerFiltros] = useState(false)
   const { productos, categorias, proveedores, loading, error } = useCatalog()
   const f = filtrosDesdeParams(sp)
   if (modalidadFija) f.modalidad = modalidadFija
@@ -34,7 +35,10 @@ export const CatalogPage = ({ modalidadFija = "" }) => {
 
       <div className="row g-4">
         <aside className="col-lg-3">
-          <form className="card border-0 shadow-sm" onSubmit={(e) => e.preventDefault()} aria-label="Filtros">
+        <button type="button" className="btn btn-outline-primary w-100 d-lg-none" onClick={() => setVerFiltros(!verFiltros)} aria-expanded={verFiltros}>
+          <i className="bi bi-funnel me-2" />Filtros{filtrosActivos(f) > 0 ? ` (${filtrosActivos(f)})` : ""}
+        </button>
+          <form className={`card border-0 shadow-sm mt-2 mt-lg-0 ${verFiltros ? "" : "d-none"} d-lg-block`} onSubmit={(e) => e.preventDefault()} aria-label="Filtros">
             <div className="card-body d-grid gap-3">
               <h2 className="h6 mb-0">Filtrar catálogo</h2>
               <div>
